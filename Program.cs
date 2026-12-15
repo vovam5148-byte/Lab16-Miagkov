@@ -1,82 +1,31 @@
-﻿int[] numbers = { 8, 3, 6, 1, 5, 9, 2 };
+﻿Console.Write("Введите фамилию и имя: ");
+string fullName = (Console.ReadLine() ?? "").Trim();
 
-Console.WriteLine("Элементы массива:");
-Console.WriteLine(string.Join(", ", numbers));
-
-Console.WriteLine($"Количество элементов: {numbers.Length}");
-
-Console.WriteLine("Перебор массива:");
-
-foreach (int number in numbers) {
-    Console.WriteLine(number);
+if (string.IsNullOrWhiteSpace(fullName)) {
+    Console.WriteLine("ФИО не введено.");
+    return;
 }
 
-int[] numbers = { 20, 20 };
+int total = 0;
 
-Console.WriteLine("До обмена:");
-Console.WriteLine(string.Join(", ", numbers));
-
-int temp = numbers[0];
-numbers[0] = numbers[1];
-numbers[1] = temp;
-
-Console.WriteLine("После обмена:");
-Console.WriteLine(string.Join(", ", numbers));
-
-int[] numbers = { 7, 3, 9, 2 };
-
-for (int j = 0; j < numbers.Length - 1; j++) {
-    if (numbers[j] > numbers[j + 1]) {
-        int temp = numbers[j];
-        numbers[j] = numbers[j + 1];
-        numbers[j + 1] = temp;
-    }
+foreach (char symbol in fullName) {
+    total += symbol;
 }
 
-Console.WriteLine(string.Join(", ", numbers));
+int variant = total % 8 + 1;
 
-int[] numbers = { 15, 3, 21, 8, 1, 12 };
+Console.WriteLine($"Ваш вариант: №{variant}");
 
-for (int i = 0; i < numbers.Length - 1; i++) {
-    for (int j = 0; j < numbers.Length - 1; j++) {
-        if (numbers[j] > numbers[j + 1]) {
-            int temp = numbers[j];
-            numbers[j] = numbers[j + 1];
-            numbers[j + 1] = temp;
-        }
-    }
-}
+//#1 Вариант.
 
-Console.WriteLine("Отсортированный массив:");
-Console.WriteLine(string.Join(", ", numbers));
-
-int[] numbers = { 42, 15, 7, 33, 21, 4, 18, 15 };
+int[] temperatures = { 18, 7, 23, 4, 15, 9 };
 
 Console.WriteLine("До сортировки:");
-Console.WriteLine(string.Join(", ", numbers));
+Console.WriteLine(string.Join(", ", temperatures));
 
-Array.Sort(numbers);
+Array.Sort(temperatures);
 
-Console.WriteLine("После сортировки:");
-Console.WriteLine(string.Join(", ", numbers));
-
-int[] scores = { 74, 91, 58, 83, 67, 100, 42 };
-
-Array.Sort(scores);
-Array.Reverse(scores);
-
-Console.WriteLine(string.Join(", ", scores));
-Console.WriteLine($"Первый элемент: {scores[0]}");
-Console.WriteLine($"Последний элемент: {scores[scores.Length - 1]}");
-
-// Задача Г. Три наибольших числа
-int[] numbers = { 12, 44, 7, 31, 58, 19, 26 };
-
-Array.Sort(numbers);
-Array.Reverse(numbers);
-
-Console.WriteLine("Три наибольших числа:");
-
-for (int i = 0; i < 3; i++) {
-    Console.WriteLine(numbers[i]);
-}
+Console.WriteLine("После сортировки (по возрастанию):");
+Console.WriteLine(string.Join(", ", temperatures));
+Console.WriteLine($"Самая низкая температура: {temperatures[0]}");
+Console.WriteLine($"Самая высокая температура: {temperatures[temperatures.Length - 1]}");
