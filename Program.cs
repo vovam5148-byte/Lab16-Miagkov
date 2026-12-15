@@ -59,3 +59,24 @@ Array.Sort(numbers);
 
 Console.WriteLine("После сортировки:");
 Console.WriteLine(string.Join(", ", numbers));
+
+int[] scores = { 74, 91, 58, 83, 67, 100, 42 };
+
+Array.Sort(scores);
+Array.Reverse(scores);
+
+Console.WriteLine(string.Join(", ", scores));
+Console.WriteLine($"Первый элемент: {scores[0]}");
+Console.WriteLine($"Последний элемент: {scores[scores.Length - 1]}");
+
+// Задача Г. Три наибольших числа
+int[] numbers = { 12, 44, 7, 31, 58, 19, 26 };
+
+Array.Sort(numbers);
+Array.Reverse(numbers);
+
+Console.WriteLine("Три наибольших числа:");
+
+for (int i = 0; i < 3; i++) {
+    Console.WriteLine(numbers[i]);
+}
